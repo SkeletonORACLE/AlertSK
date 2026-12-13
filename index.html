@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skeleton</title>
+<link rel="icon" href="https://raw.githubusercontent.com/IMAGESARCH/System/refs/heads/main/System.png">
+<link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet">
+
+<style>
+  body {
+    font-family: 'Product Sans', sans-serif;
+    background: #000000;
+    padding: 20px;
+  }
+
+  /* LED Status */
+  #status-box {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 15px;
+    height: 5px;
+    border-radius: 1px;
+    background: var(--status-color);
+    box-shadow: 0 0 6px currentColor;
+    z-index: 9999;
+    font-size: 12px;
+  }
+
+  .alerta {
+    display: none;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .icono {
+    width: 60px;   /* espacio para onda */
+    height: 60px;
+    flex-shrink: 0;
+    position: relative; /* para que onda absoluta se centre */
+  }
+
+  span {
+    text-align: justify;
+  }
+
+  /* Onda */
+  .wave {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-origin: 50% 50%;
+    animation: wave 1.5s ease-out infinite;
+    z-index: 0;
+  }
+
+  @keyframes wave {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-42%, -49%) scale(2); opacity: 0; }
+  }
+
+  /* Contenedores ocultos */
+  #svg-container, #backgrounds-container { display: none; }
+  
+  .alerta[data-icon="danger"] {
+    color: #ff0000;
+    font-size: 20px;
+}
+
+/* Contenido de ejemplo */
+main{
+    max-width:900px;
+    margin:auto;
+    padding:80px 30px;
+    line-height:1.7;
+}
+
+/* Borde */
+
+#hazard-border{
+
+    --size:0px;
+
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:999999;
+
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            #000 0 20px,
+            #FFD400 20px 40px
+        );
+
+    /* Solo deja visible el borde */
+
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+
+    -webkit-mask-composite:xor;
+            mask-composite:exclude;
+
+    padding:var(--size);
+}
+
+/* Contenido de ejemplo */
+main{
+    max-width:900px;
+    margin:auto;
+    padding:80px 30px;
+    line-height:1.7;
+}
+
+/* Borde */
+
+#hazard-border{
+
+    --size:15px;
+
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:999999;
+
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            #000 0 20px,
+            #FFD400 20px 40px
+        );
+
+    /* Solo deja visible el borde */
+
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+
+    -webkit-mask-composite:xor;
+            mask-composite:exclude;
+
+    padding:var(--size);
+}
+
+/* =========================================
+   FONDO NEGRO SEMITRANSPARENTE ALERTA GENERAL
+   ========================================= ☢️ 
+
+.fondo-alerta {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: #0000007F;
+
+    pointer-events: none;
+
+    z-index: 999997;
+}
+
+
+/* =========================================
+   TEXTO ROJO
+   ========================================= ☢️ 
+
+.alertag {
+
+    position: fixed;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 999998;
+
+    color: #ff0000;
+
+    font-size: 50px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    user-select: none;
+
+    pointer-events: none;
+
+    text-shadow:
+        0 0 5px #ff0000,
+        0 0 12px #ff0000;
+        
+/* Margen respecto a la página */
+    width: calc(100% - 50px);
+    max-width: 800px;
+    box-sizing: border-box;
+}
+
+
+.alerta small {
+
+    display: block;
+
+    margin-top: 10px;
+
+    font-size: 30px;
+
+    font-weight: normal;
+
+    color: #ff4d4d;
+}
+
+
+/* =========================================
+   HALO ROJO CUADRADO
+   ========================================= ☢️ (infinite/forwards) 
+   
+.halo {
+
+    position: fixed;
+
+    inset: 15px;
+
+    pointer-events: none;
+
+    z-index: 999999;
+
+    box-shadow:
+        inset
+        0 0
+        80px
+        35px
+        rgba(255, 0, 0, 1);
+
+    animation:
+        pulsoHalo
+        1.5s
+        ease
+        forwards;
+}
+
+
+/* =========================================
+   ANIMACIÓN DEL HALO
+   ========================================= ☢️ 
+
+@keyframes pulsoHalo {
+
+    from {
+        opacity: 0.10;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+/* =========================================
+   ANIMACIÓN DEL FLASH
+   ========================================= ☢️ 
+
+#flash-blanco {
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1000000;
+}
+
+/* =========================================
+   INDICADOR DE SONIDO
+   ========================================= */
+
+#indicador-sonido {
+
+    position: fixed;
+
+    top: 25px;
+    right: 25px;
+
+    width: 42px;
+    height: 42px;
+
+    z-index: 1000001;
+
+    pointer-events: none;
+
+    color: #0000ff;
+
+    filter:
+        drop-shadow(0 0 4px #0000ff);
+
+}
+
+
+/* Iconos */
+
+.icono-sonido {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    fill: none;
+
+    stroke: #0000ff;
+
+    stroke-width: 4;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* Estado inicial: */
+
+#sonido-off {
+
+    opacity: 1;
+
+    transform: scale(1);
+
+}
+
+
+/* Estado activo: */
+
+#sonido-on {
+
+    opacity: 0;
+
+    transform: scale(0.85);
+
+}
+
+
+/* Cuando el sonido está activado */
+
+#indicador-sonido.activo #sonido-off {
+
+    opacity: 0;
+
+    transform: scale(0.85);
+
+}
+
+#indicador-sonido.activo #sonido-on {
+
+    opacity: 1;
+
+    transform: scale(1);
+
+}
+
+
+/* =========================================
+   AUDIO
+   ========================================= */
+
+audio {
+    display: none;
+}
+
+
+/* ESTILO NOVEDADES */
+
+.palabra-marcada {
+    position: relative !important;
+    display: inline-block !important;
+}
+
+.punto-novedad {
+    position: absolute !important;
+
+    width: 8px !important;
+    height: 8px !important;
+
+    min-width: 8px !important;
+    min-height: 8px !important;
+    max-width: 8px !important;
+    max-height: 8px !important;
+
+    aspect-ratio: 1 / 1 !important;
+
+    display: block !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: 0 !important;
+    border-radius: 50% !important;
+
+    top: -6px !important;
+    right: -9px !important;
+
+    box-sizing: border-box !important;
+
+    box-shadow: none !important;
+
+    line-height: 0 !important;
+
+    pointer-events: none !important;
+}
+
+
+/* Anim */
+
+.punto-novedad {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+
+  animation: puntoNovedad 1.5s ease-in-out infinite;
+
+  box-shadow:
+    0 0 6px rgba(255,255,255,.8),
+    0 0 12px currentColor;
+}
+
+@keyframes puntoNovedad {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.35);
+    opacity: .65;
+  }
+}
+
+/* AD */
+
+    .mini-browser {
+      width: 300px;
+      height: 250px;
+      border: 1px solid #ccc;
+      overflow: hidden;
+    }
+
+    .mini-browser iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    
+
+.contenedor-script {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contenedor-script summary {
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    list-style-position: inside;
+    padding: 10px;
+    color: gray;
+}
+
+.contenedor-script summary::marker {
+    color: gray;
+}
+
+.contenedor-script summary::after {
+    content: "Ocultar publicidad";
+}
+
+.contenedor-script:not([open]) summary::after {
+    content: "Mostrar publicidad";
+}
+
+.contenido-script {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* ad */
+</style>
+<style>.ts-sk-root { --ts-sk-color: #555555; background: #333333; }
+.ts-sk-root, .ts-sk-root * { box-sizing: border-box; }
+.ts-sk-root *::before, .ts-sk-root *::after { visibility: hidden !important; }
+.ts-sk-text { color: transparent !important; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; box-decoration-break: clone; -webkit-box-decoration-break: clone; user-select: none; }
+.ts-sk-lines { display: inline; }
+.ts-sk-line { display: inline-block; max-width: 100%; vertical-align: -0.12em; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; user-select: none; }
+.ts-sk-surface { color: transparent !important; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; border-color: transparent !important; box-shadow: none !important; pointer-events: none !important; user-select: none; }
+.ts-sk-text, .ts-sk-line { border-radius: 4px; }
+.ts-sk-text, .ts-sk-line, .ts-sk-surface { animation: ts-sk-pulse 1.25s ease-in-out infinite; }
+@keyframes ts-sk-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .48; } }</style></head><body class="ts-sk-root">
+    
+    <div id="hazard-border"></div>
+    
+
+<div style="overflow-x: auto; white-space: nowrap; padding:10px;">
+  
+  <div style="display: inline-block; margin-right: 10px;">
+<div style="width:15px; height:5px; background:#555; display:inline-block; vertical-align:middle; position:relative;"><span style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:#ff7f00; font-size:12px; font-weight:bold; line-height:1; z-index:2;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:3px;height:10px;"></span></span></span></div> 
+    <span style="color:white; font-size:12px; vertical-align:middle; margin-left:5px;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:66px;height:10px;"></span></span></span>
+  </div> 
+
+
+
+<div style="display: inline-block; margin-right: 10px; cursor: pointer;">
+  <div style="width:15px; height:5px; background:#0f0; display:inline-block; vertical-align:middle;color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;" class="ts-sk-surface" aria-hidden="true" tabindex="-1"></div>
+  <span style="color:white; font-size:12px; vertical-align:middle; margin-left:5px;"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:82px;height:10px;"></span></span></span>
+</div></div>
+
+<div align="center">
+  <font color="#ffffff"><h1><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:204px;height:27px;"></span></span></h1></font>
+  <h6>
+    <a href="https://www.google.com/intl/es_es/chrome/">
+      <font color="#ff0000"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:749px;height:9px;"></span></span></font>
+    </a>
+  </h6>
+    <h6>
+    <a href="https://about-alertsystemstatus.netlify.app">
+      <font color="#0000ff"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:176px;height:9px;"></span></span></font>
+    </a>
+  </h6>
+</div>
+
+  
+  
+    <div id="ecoplusw" class="alerta" data-icon="forbidden">
+    <div class="icono"></div>
+    <span><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:42px;height:13px;"></span></span><br><br><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:264px;height:13px;"></span></span><br><br><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:1007px;height:13px;"></span></span></span>
+  </div>
+  
+      <div id="ecoplusw" class="alerta" data-icon="forbidden">
+    <div class="icono"></div>
+    <span><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:42px;height:13px;"></span></span><br><br><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:264px;height:13px;"></span></span><br><br><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:1007px;height:13px;"></span></span></span>
+  </div>
+  
+      <div id="ecoplusw" class="alerta" data-icon="forbidden">
+    <div class="icono"></div>
+    <span><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:42px;height:13px;"></span></span><br><br><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:264px;height:13px;"></span></span><br><br><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:1007px;height:13px;"></span></span></span>
+  </div>
+  
+  <p>
+      
+  </p><div style="overflow-x: auto; white-space: nowrap; padding:10px;">
+
+<a href="https://www.google.com/appsstatus/dashboard/"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="22" height="auto" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;aspect-ratio:22.00/22.47;"></a>&nbsp;&nbsp;&nbsp;<a href="https://www.google.com/appsstatus/dashboard/"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="22" height="auto" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;aspect-ratio:22.00/22.47;"></a>&nbsp;&nbsp;&nbsp;<a href="https://www.google.com/appsstatus/dashboard/"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="22" height="auto" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;aspect-ratio:22.00/22.47;"></a>&nbsp;&nbsp;&nbsp;
+      
+  <p></p>
+  
+  <p>
+      
+      <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="20" height="auto" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;aspect-ratio:20.00/12.87;">
+      
+      &nbsp;<font color="blue"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:47px;height:13px;"></span></span></font></p>
+
+  
+  
+
+  
+  
+
+
+
+
+<div class="halo"></div>
+
+
+
+<div id="flash-blanco"></div>
+
+
+
+<div class="borde"></div>
+
+
+
+
+        <path d="M40 24 Q48 32 40 40">
+        </path>
+
+        
+
+        <path d="M46 18 Q60 32 46 46">
+        </path>
+
+</body></html>
